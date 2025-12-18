@@ -1,0 +1,14 @@
+﻿using CourseLibrary.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CourseLibrary.Interface
+{
+    public interface ICourseScheduleService
+    {
+        Task<IEnumerable<CourseScheduleModel>> QueryAsync();
+    }
+}

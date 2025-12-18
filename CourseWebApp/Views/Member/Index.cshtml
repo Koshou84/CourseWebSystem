@@ -1,0 +1,183 @@
+﻿@model CourseWebApp.ViewModels.UserChgInfoViewModel
+@{
+    ViewData["Title"] = "會員資料";
+}
+
+<style>
+    .member-container {
+        max-width: 700px;
+        margin: 2rem auto;
+    }
+
+    .member-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 15px 15px 0 0;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .member-header h1 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    .member-header p {
+        margin: 0.5rem 0 0 0;
+        opacity: 0.9;
+        font-size: 0.95rem;
+    }
+
+    .member-form-container {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group-modern {
+        margin-bottom: 1.8rem;
+    }
+
+    .form-label-modern {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .form-label-modern i {
+        margin-right: 0.5rem;
+        color: #667eea;
+        font-size: 1.1rem;
+    }
+
+    .form-control-modern {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-modern:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 0.9rem 2.5rem;
+        border-radius: 25px;
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .alert-modern {
+        border-radius: 12px;
+        border: none;
+        padding: 1rem 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .alert-modern i {
+        font-size: 1.2rem;
+    }
+
+    .alert-success-modern {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .alert-warning-modern {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .input-icon-wrapper {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #cbd5e0;
+        pointer-events: none;
+    }
+</style>
+
+<div class="member-container">
+    <div class="member-header">
+        <h1>👤 會員資料管理</h1>
+        <p>更新您的個人資訊</p>
+    </div>
+
+    <div class="member-form-container">
+        @{
+            if (ViewBag.Result != null)
+            {
+                <div class="alert-modern alert-success-modern alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <strong>@ViewBag.Result</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+        }
+
+        <form asp-action="index" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group-modern">
+                <label class="form-label-modern">
+                    <i class="bi bi-person-fill"></i>
+                    姓名
+                </label>
+                <input type="text" asp-for="Name" class="form-control-modern" placeholder="請輸入您的姓名" required>
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group-modern">
+                <label class="form-label-modern">
+                    <i class="bi bi-phone-fill"></i>
+                    手機號碼
+                </label>
+                <input type="tel" asp-for="Mobile" class="form-control-modern" placeholder="請輸入您的手機號碼" required>
+                <span asp-validation-for="Mobile" class="text-danger"></span>
+            </div>
+
+            <div class="form-group-modern">
+                <button type="submit" class="btn-save">
+                    <i class="bi bi-save"></i>
+                    儲存變更
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+

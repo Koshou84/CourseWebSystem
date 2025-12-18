@@ -1,0 +1,166 @@
+﻿@model IEnumerable<CourseWebApp.ViewModels.StuCourseScheduleViewModel>
+@{
+    ViewData["Title"] = "我的課程";
+}
+
+<style>
+    .course-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .course-header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+
+    .course-header p {
+        margin: 0.5rem 0 0 0;
+        opacity: 0.9;
+    }
+
+    .course-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        margin-bottom: 1.5rem;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        border-left: 4px solid #667eea;
+    }
+
+    .course-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .course-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 1rem;
+    }
+
+    .course-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        color: #718096;
+    }
+
+    .info-item i {
+        margin-right: 0.5rem;
+        color: #667eea;
+    }
+
+    .btn-delete {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-delete:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: #cbd5e0;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h3 {
+        color: #4a5568;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #a0aec0;
+    }
+
+    .alert-message {
+        border-radius: 12px;
+        border: none;
+        padding: 1rem 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<div class="container">
+    <div class="course-header">
+        <h1>📚 我的課程</h1>
+        <p>管理您已報名的課程</p>
+    </div>
+
+    @{
+        if (TempData["ShopOrderMessage"] != null)
+        {
+            <div class="alert alert-danger alert-message alert-dismissible fade show" role="alert">
+                <strong>⚠️ 提醒：</strong> @TempData["ShopOrderMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    }
+
+    @{
+        if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div class="course-card">
+                    <div class="course-title">@item.CourseName</div>
+                    <div class="course-info">
+                        <div class="info-item">
+                            <i class="bi bi-calendar-event"></i>
+                            <span>開課日期：@item.CourseDate</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-person-video3"></i>
+                            <span>授課講師：@item.TeacherName</span>
+                        </div>
+                    </div>
+                    <form method="post" asp-action="DeleteShopOrder" style="display: inline;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="stuScheduleId" value="@item.Id" />
+                        <button type="submit" class="btn btn-delete" onclick="return confirm('確定要刪除此課程嗎?');">
+                            <i class="bi bi-trash"></i> 刪除課程
+                        </button>
+                    </form>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <h3>目前沒有課程</h3>
+                <p>您尚未報名任何課程，快去選課吧！</p>
+            </div>
+        }
+    }
+</div>
